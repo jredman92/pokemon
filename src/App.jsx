@@ -14,6 +14,8 @@ function App() {
             name: data.name,
             image: data.sprites.front_default,
             stats: data.stats,
+            abilities: data.abilities,
+            types: data.types,
          });
 
          const randomColor = `#${Math.floor(Math.random() * 16777215).toString(16)}`;
@@ -29,22 +31,36 @@ function App() {
 
          {pokemon && (
             <>
-               <h2>{pokemon.name}</h2>
+               <h2>{pokemon.name}</h2> {pokemon.types.map((t) => t.type.name).join(", ")}
                <div
                   className="pokemon-info"
-                  style={{ border: `1px solid ${borderColor}` }}
+                  style={{ border: `2px solid ${borderColor}` }}
                >
-                  <img
-                     src={pokemon.image}
-                     className="pokemon-img"
-                  />
-                  <ul>
-                     {pokemon.stats.map((s) => (
-                        <li key={s.stat.name}>
-                           {s.stat.name}: {s.base_stat}
-                        </li>
-                     ))}
-                  </ul>
+                  <div className="image">
+                     <img
+                        src={pokemon.image}
+                        className="pokemon-img"
+                     />
+                  </div>
+                  {/* top-right left blank */}
+                  <div className="abilities">
+                     <h3>Abilities</h3>
+                     <ul>
+                        {pokemon.abilities.map((a) => (
+                           <li key={a.ability.name}>{a.ability.name}</li>
+                        ))}
+                     </ul>
+                  </div>
+                  <div className="stats">
+                     <h3>Stats</h3>
+                     <ul>
+                        {pokemon.stats.map((s) => (
+                           <li key={s.stat.name}>
+                              {s.stat.name}: {s.base_stat}
+                           </li>
+                        ))}
+                     </ul>
+                  </div>
                </div>
             </>
          )}
